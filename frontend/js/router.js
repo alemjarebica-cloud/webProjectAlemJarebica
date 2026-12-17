@@ -1,29 +1,59 @@
+// access: 'guest' = only for logged-out users, 'user' = any logged-in user, 'admin' = admins only
 const routes = {
-  '/login': 'views/login.html',
-  '/register': 'views/register.html',
-  '/dashboard': 'views/dashboard.html',
-  '/quizzes': 'views/quizzes.html',
-  '/quiz': 'views/quiz.html',
-  '/result': 'views/result.html',
-  '/leaderboard': 'views/leaderboard.html',
-  '/profile': 'views/profile.html',
-  '/admin/quizzes': 'views/admin-quizzes.html',
-  '/admin/categories-users': 'views/admin-categories-users.html',
-  '/admin/import': 'views/admin-import.html'
+  '/login': { file: 'views/login.html', access: 'guest' },
+  '/register': { file: 'views/register.html', access: 'guest' },
+  '/dashboard': { file: 'views/dashboard.html', access: 'user' },
+  '/quizzes': { file: 'views/quizzes.html', access: 'user' },
+  '/quiz': { file: 'views/quiz.html', access: 'user' },
+  '/result': { file: 'views/result.html', access: 'user' },
+  '/leaderboard': { file: 'views/leaderboard.html', access: 'user' },
+  '/profile': { file: 'views/profile.html', access: 'user' },
+  '/admin/quizzes': { file: 'views/admin-quizzes.html', access: 'admin' },
+  '/admin/categories-users': { file: 'views/admin-categories-users.html', access: 'admin' },
+  '/admin/import': { file: 'views/admin-import.html', access: 'admin' }
 };
 
+// Each page registers its code here: Pages['/quizzes'] = { init(params) {...} }
+const Pages = {};
+
+function parseHash() {
+  const fallback = Auth.isLoggedIn() ? '/dashboard' : '/login';
+  const raw = location.hash.slice(1) || fallback;
+  const [path, query = ''] = raw.split('?');
+  return { path, params: new URLSearchParams(query) };
+}
+
 async function loadRoute() {
-  const path = location.hash.slice(1) || '/login';
-  const file = routes[path];
+  const { path, params } = parseHash();
+  const route = routes[path];
   const app = document.getElementById('app');
 
-  if (!file) {
+  if (!route) {
     app.innerHTML = '<h2>404 - Page not found</h2>';
     return;
   }
 
-  const response = await fetch(file);
+  // Route guard. This is only for user experience, the real protection is on the server.
+  if (route.access === 'guest' && Auth.isLoggedIn()) {
+    location.hash = '#/dashboard';
+    return;
+  }
+  if (route.access !== 'guest' && !Auth.isLoggedIn()) {
+    location.hash = '#/login';
+    return;
+  }
+  if (route.access === 'admin' && !Auth.isAdmin()) {
+    showAlert('This page is for administrators only.');
+    location.hash = '#/dashboard';
+    return;
+  }
+
+  const response = await fetch(route.file);
   app.innerHTML = await response.text();
+
+  if (Pages[path]) {
+    await Pages[path].init(params);
+  }
 }
 
 window.addEventListener('hashchange', loadRoute);

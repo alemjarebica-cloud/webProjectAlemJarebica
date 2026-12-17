@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bs">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,27 +15,37 @@
       </button>
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav me-auto">
-  <li class="nav-item"><a class="nav-link" href="#/dashboard">Dashboard</a></li>
-  <li class="nav-item"><a class="nav-link" href="#/quizzes">Quizzes</a></li>
-  <li class="nav-item"><a class="nav-link" href="#/leaderboard">Leaderboard</a></li>
-  <li class="nav-item"><a class="nav-link" href="#/profile">Profile</a></li>
-  <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin</a>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#/admin/quizzes">Manage quizzes</a></li>
-      <li><a class="dropdown-item" href="#/admin/categories-users">Categories and users</a></li>
-      <li><a class="dropdown-item" href="#/admin/import">Import questions</a></li>
-    </ul>
-  </li>
-</ul>
-        <a class="btn btn-outline-light" href="#/login">Login</a>
+          <li class="nav-item" data-show="user"><a class="nav-link" href="#/dashboard">Dashboard</a></li>
+          <li class="nav-item" data-show="user"><a class="nav-link" href="#/quizzes">Quizzes</a></li>
+          <li class="nav-item" data-show="user"><a class="nav-link" href="#/leaderboard">Leaderboard</a></li>
+          <li class="nav-item" data-show="user"><a class="nav-link" href="#/profile">Profile</a></li>
+          <li class="nav-item dropdown" data-show="admin">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#/admin/quizzes">Manage quizzes</a></li>
+              <li><a class="dropdown-item" href="#/admin/categories-users">Categories and users</a></li>
+              <li><a class="dropdown-item" href="#/admin/import">Import questions</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <span class="navbar-text text-white" id="nav-user"></span>
+          <a class="btn btn-outline-light" href="#/login" data-show="guest">Login</a>
+          <a class="btn btn-light" href="#/register" data-show="guest">Register</a>
+          <button class="btn btn-outline-light" id="logout-btn" type="button" data-show="user">Logout</button>
+        </div>
       </div>
     </div>
   </nav>
 
+  <div id="alerts" class="container mt-3"></div>
+
   <main id="app" class="container my-4"></main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/router.js"></script>
+  <script src="js/pages/auth.js"></script>
 </body>
 </html>
