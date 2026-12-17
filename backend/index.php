@@ -11,6 +11,7 @@ require_once __DIR__ . '/services/QuestionService.php';
 require_once __DIR__ . '/services/AnswerService.php';
 require_once __DIR__ . '/services/AttemptService.php';
 require_once __DIR__ . '/services/OpenTriviaService.php';
+require_once __DIR__ . '/services/AuthService.php';
 
 Flight::register('user_service', 'UserService');
 Flight::register('category_service', 'CategoryService');
@@ -19,6 +20,7 @@ Flight::register('question_service', 'QuestionService');
 Flight::register('answer_service', 'AnswerService');
 Flight::register('attempt_service', 'AttemptService');
 Flight::register('trivia_service', 'OpenTriviaService');
+Flight::register('auth_service', 'AuthService');
 
 Flight::map('error', function (Throwable $e) {
     $status = $e instanceof HttpException ? $e->getStatus() : 500;
@@ -48,5 +50,6 @@ require_once __DIR__ . '/routes/AnswerRoutes.php';
 require_once __DIR__ . '/routes/AttemptRoutes.php';
 require_once __DIR__ . '/routes/UserRoutes.php';
 require_once __DIR__ . '/routes/ExternalRoutes.php';
+require_once __DIR__ . '/routes/AuthRoutes.php';
 
 Flight::start();

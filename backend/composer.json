@@ -1,6 +1,7 @@
 {
     "require": {
         "flightphp/core": "*",
-        "zircote/swagger-php": "*"
+        "zircote/swagger-php": "*",
+        "firebase/php-jwt": "^7.3"
     }
 }
