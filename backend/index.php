@@ -3,6 +3,7 @@
 require __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/utils/exceptions.php';
 require_once __DIR__ . '/utils/Logger.php';
+require_once __DIR__ . '/utils/Access.php';
 
 require_once __DIR__ . '/services/UserService.php';
 require_once __DIR__ . '/services/CategoryService.php';
