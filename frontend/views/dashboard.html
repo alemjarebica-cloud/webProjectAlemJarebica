@@ -1,45 +1,44 @@
-<h2 class="mb-4">Dashboard</h2>
+<h2 id="dash-welcome" class="mb-4">Dashboard</h2>
+
+<div id="dash-admin" class="alert alert-info d-none">
+  You are an administrator. <a href="#/admin/quizzes">Manage quizzes</a>
+</div>
 
 <div class="row g-3 mb-4">
   <div class="col-md-4">
     <div class="card text-center"><div class="card-body">
-      <h6 class="text-muted">Quizzes taken</h6>
-      <h2>12</h2>
+      <div class="text-muted">Quizzes played</div>
+      <div class="display-6" id="stat-played">0</div>
     </div></div>
   </div>
   <div class="col-md-4">
     <div class="card text-center"><div class="card-body">
-      <h6 class="text-muted">Average score</h6>
-      <h2>74%</h2>
+      <div class="text-muted">Total score</div>
+      <div class="display-6" id="stat-total">0</div>
     </div></div>
   </div>
   <div class="col-md-4">
     <div class="card text-center"><div class="card-body">
-      <h6 class="text-muted">Best score</h6>
-      <h2>100%</h2>
+      <div class="text-muted">Best score</div>
+      <div class="display-6" id="stat-best">0</div>
     </div></div>
   </div>
 </div>
 
-<div class="card mb-4">
-  <div class="card-body">
-    <h5 class="card-title">Score progress</h5>
-    <div id="chart" style="height: 260px;" class="d-flex align-items-center justify-content-center text-muted border rounded">
-      Chart placeholder (Highcharts will be added later)
-    </div>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card"><div class="card-body" id="chart-box">
+      <h5>Score per attempt</h5>
+      <canvas id="score-chart"></canvas>
+    </div></div>
   </div>
-</div>
-
-<div class="card">
-  <div class="card-body">
-    <h5 class="card-title">Recent attempts</h5>
-    <table class="table">
-      <thead><tr><th>Quiz</th><th>Score</th><th>Date</th></tr></thead>
-      <tbody>
-        <tr><td>Space Basics</td><td>8 / 10</td><td>2026-10-20</td></tr>
-        <tr><td>World War II</td><td>11 / 15</td><td>2026-10-18</td></tr>
-        <tr><td>Football Legends</td><td>12 / 12</td><td>2026-10-15</td></tr>
-      </tbody>
-    </table>
+  <div class="col-md-6">
+    <div class="card"><div class="card-body">
+      <h5>Recent attempts</h5>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Quiz</th><th>Score</th><th>Date</th></tr></thead>
+        <tbody id="attempts-body"><tr><td colspan="3" class="text-muted">Loading...</td></tr></tbody>
+      </table>
+    </div></div>
   </div>
 </div>

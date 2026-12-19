@@ -48,7 +48,7 @@ async function loadRoute() {
     return;
   }
 
-  const response = await fetch(route.file);
+  const response = await fetch(route.file, { cache: 'no-store' });
   app.innerHTML = await response.text();
 
   if (Pages[path]) {
