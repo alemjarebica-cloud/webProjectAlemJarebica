@@ -1,36 +1,44 @@
-<h2 class="mb-3">Import questions</h2>
-<p class="text-muted">Fetch questions from Open Trivia DB and add them to a quiz.</p>
+<h2 class="mb-2">Import questions</h2>
+<p class="text-muted">Fetch questions from the Open Trivia Database and add them to one of your quizzes.</p>
 
 <div class="card mb-4">
   <div class="card-body">
-    <div class="row g-3">
-      <div class="col-md-3">
-        <label class="form-label">Amount</label>
-        <input type="number" class="form-control" value="10" min="1" max="50">
+    <form id="import-form" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label" for="import-category">Category</label>
+        <select class="form-select" id="import-category" name="category"></select>
       </div>
       <div class="col-md-3">
-        <label class="form-label">Category</label>
-        <select class="form-select"><option>Science</option><option>History</option><option>Sports</option></select>
+        <label class="form-label" for="import-difficulty">Difficulty</label>
+        <select class="form-select" id="import-difficulty" name="difficulty">
+          <option value="">Any</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="import-amount">Amount</label>
+        <input type="number" class="form-control" id="import-amount" name="amount" value="5" min="1" max="20" required>
       </div>
       <div class="col-md-3">
-        <label class="form-label">Difficulty</label>
-        <select class="form-select"><option>Easy</option><option>Medium</option><option>Hard</option></select>
+        <button type="submit" class="btn btn-primary w-100" id="fetch-btn">Fetch questions</button>
       </div>
-      <div class="col-md-3 d-flex align-items-end">
-        <button class="btn btn-primary w-100">Fetch questions</button>
-      </div>
-    </div>
+    </form>
   </div>
 </div>
 
-<div class="card">
+<div id="import-preview" class="card d-none">
   <div class="card-body">
-    <h5 class="card-title">Preview</h5>
-    <ul class="list-group mb-3">
-      <li class="list-group-item">What is the chemical symbol for gold?</li>
-      <li class="list-group-item">How many bones are in the adult human body?</li>
-      <li class="list-group-item">Which gas do plants absorb from the air?</li>
-    </ul>
-    <button class="btn btn-success">Import selected</button>
+    <div class="row g-2 align-items-end mb-3">
+      <div class="col-md-6">
+        <label class="form-label" for="import-quiz">Add selected questions to quiz</label>
+        <select class="form-select" id="import-quiz"></select>
+      </div>
+      <div class="col-md-3">
+        <button type="button" class="btn btn-success w-100" id="import-btn">Import selected</button>
+      </div>
+    </div>
+    <ul class="list-group" id="import-list"></ul>
   </div>
 </div>
