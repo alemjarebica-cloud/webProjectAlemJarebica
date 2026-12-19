@@ -2,12 +2,38 @@
 
 use OpenApi\Attributes as OA;
 
-#[OA\Info(title: 'QuizHub API', version: '1.0', description: 'REST API of QuizHub: quizzes, questions, answers, categories, users and attempts.')]
+#[OA\Info(title: 'QuizHub API', version: '1.0', description: 'REST API of QuizHub: quizzes, questions, answers, categories, users and attempts. Every endpoint except POST /auth/register and POST /auth/login needs a JWT in the header "Authorization: Bearer <token>" (get it from POST /auth/login). A missing or invalid token gives 401. Logged-in users can read data and save their own attempts; creating, updating and deleting data, listing all users and attempts and the external API endpoints are admin only (403 for other roles).')]
+#[OA\SecurityScheme(securityScheme: 'bearerAuth', type: 'http', scheme: 'bearer', bearerFormat: 'JWT')]
+#[OA\OpenApi(security: [['bearerAuth' => []]])]
 #[OA\Server(url: API_BASE_URL)]
 
 #[OA\Schema(schema: 'Error', properties: [new OA\Property(property: 'error', type: 'string', example: 'Category not found.')])]
 #[OA\Schema(schema: 'Message', properties: [new OA\Property(property: 'message', type: 'string', example: 'Deleted.')])]
 
+#[OA\Schema(schema: 'RegisterInput', required: ['name', 'email', 'password'], properties: [
+    new OA\Property(property: 'name', type: 'string', example: 'Amar Hadzic'),
+    new OA\Property(property: 'email', type: 'string', example: 'amar@example.com'),
+    new OA\Property(property: 'password', type: 'string', example: 'Secret123!'),
+])]
+#[OA\Schema(schema: 'LoginInput', required: ['email', 'password'], properties: [
+    new OA\Property(property: 'email', type: 'string', example: 'test@example.com'),
+    new OA\Property(property: 'password', type: 'string', example: 'Test1234!'),
+])]
+#[OA\Schema(schema: 'AuthResponse', properties: [
+    new OA\Property(property: 'token', type: 'string', example: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...'),
+    new OA\Property(property: 'user', type: 'object', properties: [
+        new OA\Property(property: 'id', type: 'integer', example: 2),
+        new OA\Property(property: 'name', type: 'string', example: 'Test User'),
+        new OA\Property(property: 'email', type: 'string', example: 'test@example.com'),
+        new OA\Property(property: 'role', type: 'string', example: 'user'),
+    ]),
+])]
+#[OA\Schema(schema: 'LeaderboardEntry', properties: [
+    new OA\Property(property: 'id', type: 'integer', example: 2),
+    new OA\Property(property: 'name', type: 'string', example: 'Test User'),
+    new OA\Property(property: 'quizzes_taken', type: 'integer', example: 5),
+    new OA\Property(property: 'total_score', type: 'integer', example: 9),
+])]
 #[OA\Schema(schema: 'CategoryInput', required: ['name'], properties: [
     new OA\Property(property: 'name', type: 'string', example: 'Geography'),
 ])]
@@ -67,7 +93,7 @@ use OpenApi\Attributes as OA;
 ])]
 
 #[OA\Schema(schema: 'AttemptInput', required: ['user_id', 'quiz_id', 'score'], properties: [
-    new OA\Property(property: 'user_id', type: 'integer', example: 2),
+    new OA\Property(property: 'user_id', type: 'integer', description: 'Only admins can choose it. For a normal user the server always uses the id from the token.', example: 2),
     new OA\Property(property: 'quiz_id', type: 'integer', example: 1),
     new OA\Property(property: 'score', type: 'integer', example: 2),
 ])]
