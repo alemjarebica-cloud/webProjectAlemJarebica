@@ -42,7 +42,7 @@ Relationships:
 | Solve quizzes and save own attempt | no | yes | yes |
 | Read and update own profile and own attempts | no | yes | yes |
 | Create, update, delete quizzes, questions, answers | no | no | yes |
-| Manage categories and users, see all attempts | no | no | yes |
+| Manage categories, users and attempts | no | no | yes |
 | Import questions from Open Trivia DB | no | no | yes |
 
 A request without a valid token gets **401**, a user calling an admin-only route gets **403**.

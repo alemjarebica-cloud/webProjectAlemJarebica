@@ -10,7 +10,8 @@ const routes = {
   '/profile': { file: 'views/profile.html', access: 'user' },
   '/admin/quizzes': { file: 'views/admin-quizzes.html', access: 'admin' },
   '/admin/categories-users': { file: 'views/admin-categories-users.html', access: 'admin' },
-  '/admin/import': { file: 'views/admin-import.html', access: 'admin' }
+  '/admin/import': { file: 'views/admin-import.html', access: 'admin' },
+  '/admin/attempts': { file: 'views/admin-attempts.html', access: 'admin' }
 };
 
 // Each page registers its code here: Pages['/quizzes'] = { init(params) {...} }
