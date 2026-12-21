@@ -38,3 +38,18 @@ class ExternalServiceException extends HttpException
         parent::__construct($message, 503);
     }
 }
+class UnauthorizedException extends HttpException
+{
+    public function __construct(string $message = 'Authentication required.')
+    {
+        parent::__construct($message, 401);
+    }
+}
+
+class ForbiddenException extends HttpException
+{
+    public function __construct(string $message = 'You do not have permission to do this.')
+    {
+        parent::__construct($message, 403);
+    }
+}

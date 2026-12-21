@@ -31,6 +31,15 @@ class AttemptService extends BaseService
         }
         return $this->dao->getByUser($userId);
     }
+        public function getLeaderboard(): array
+    {
+        return array_map(fn($row) => [
+            'id' => (int) $row['id'],
+            'name' => $row['name'],
+            'quizzes_taken' => (int) $row['quizzes_taken'],
+            'total_score' => (int) $row['total_score'],
+        ], $this->dao->getLeaderboard(20));
+    }
 
     protected function validate(array $data, ?int $id = null): void
     {
